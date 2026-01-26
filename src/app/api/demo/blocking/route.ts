@@ -16,6 +16,11 @@ export async function POST() {
     const {text} = await generateText({
             model: openrouter("meta-llama/llama-3.1-8b-instruct"),
             prompt: "Write a short poem about the sea.",
+            experimental_telemetry: {
+              isEnabled: true,
+              recordInputs: true,
+              recordOutputs: true
+            }
           });
 
     return Response.json({text});
