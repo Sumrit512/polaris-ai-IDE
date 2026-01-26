@@ -71,8 +71,23 @@ export const demoGenerate = inngest.createFunction(
       const { text } = await generateText({
         model: openrouter("meta-llama/llama-3.1-8b-instruct"),
         prompt: finalPrompt,
+        experimental_telemetry: {
+          isEnabled: true,
+          recordInputs: true,
+          recordOutputs: true
+        }
       });
       return text;
     });
   }
 ); 
+
+export const demoError = inngest.createFunction(
+  {id: "demo-error"},
+  {event: "demo/error"}, 
+  async ({step}) => {
+    await step.run("fail", async () => {
+      throw new Error("Inngest error: background job failed!");
+    })
+  }
+)
