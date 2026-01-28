@@ -8,7 +8,13 @@
  * @module
  */
 
-import type * as projects from "../projects.js";
+import type * as locks from "../locks.js";
+import type * as profiles from "../profiles.js";
+import type * as shortlists from "../shortlists.js";
+import type * as stages from "../stages.js";
+import type * as tasks from "../tasks.js";
+import type * as universities from "../universities.js";
+import type * as users from "../users.js";
 
 import type {
   ApiFromModules,
@@ -17,7 +23,13 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
-  projects: typeof projects;
+  locks: typeof locks;
+  profiles: typeof profiles;
+  shortlists: typeof shortlists;
+  stages: typeof stages;
+  tasks: typeof tasks;
+  universities: typeof universities;
+  users: typeof users;
 }>;
 
 /**
