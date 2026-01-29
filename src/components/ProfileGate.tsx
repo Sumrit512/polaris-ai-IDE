@@ -2,23 +2,35 @@
 
 import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { Id } from "../../convex/_generated/dataModel";
 
 export function ProfileGate({ userId }: { userId: string }) {
   const router = useRouter();
-  const profile = useQuery(api.profiles.get, { userId: userId as Id<"users"> });
+  const pathname = usePathname();
+
+  const profile = useQuery(api.profiles.get, {
+    userId: userId as Id<"users">,
+  });
 
   useEffect(() => {
-    if (profile === undefined) return;
+    if (profile === undefined || profile === null) return;
 
-    if (!profile || !profile.completed) {
-      router.replace("/onboarding");
-    } else {
-      router.replace("/dashboard");
+    const isOnOnboarding = pathname.startsWith("/onboarding");
+
+    // ❌ not completed → force onboarding
+    if (!profile.completed) {
+      if (!isOnOnboarding) router.replace("/onboarding");
+      return;
     }
-  }, [profile]);
+
+    // ✅ completed → block onboarding
+    if (profile.completed && isOnOnboarding) {
+      router.replace("/dashboard");
+      return;
+    }
+  }, [profile, pathname, router]);
 
   return null;
 }

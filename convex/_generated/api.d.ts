@@ -8,6 +8,8 @@
  * @module
  */
 
+import type * as assistantSessions from "../assistantSessions.js";
+import type * as eligibility from "../eligibility.js";
 import type * as locks from "../locks.js";
 import type * as profiles from "../profiles.js";
 import type * as shortlists from "../shortlists.js";
@@ -23,6 +25,8 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  assistantSessions: typeof assistantSessions;
+  eligibility: typeof eligibility;
   locks: typeof locks;
   profiles: typeof profiles;
   shortlists: typeof shortlists;
